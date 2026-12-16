@@ -5,8 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hobby Page</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        body.hobby {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Verdana, sans-serif;
+            line-height: 1.6;
+            background: #eef1f7;
+            color: #1c2333;
+        }
+
+        .hobby h1, .hobby h2 { color: #1c2333; }
+        .hobby #links a { margin-right: 12px; color: #1f6fb2; }
+        .hobby section {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: white;
+            border-left: 8px solid #1f6fb2;
+        }
+
+        .hobby section.xbox { border-color: #107c10; }</style>
 </head>
-<body>
+<body class="hobby">
     <div id="links">
         <a href="cssCheat.html">CSS Cheatsheet</a>
         <a href="hobby.html">Hobby</a>
@@ -14,16 +35,20 @@
         <a href="index.html">Main</a>
         <a href="Buttongame.html">Button Game</a>
     </div>
-    <h1>My Hobby's</h1>
 
-    <h1>Games</h1>
-
+    <h1>My Hobbies: Games</h1>
+    <p>I've played games since i was 7 years old, they have facienated me ever since </p>
+<section class="steam">
     <h2>Steam</h2>
-    <p></p>
-
+    <p>Steam has been a part of gaming culture for a while, i first used steam in 2020 
+        When i was 13, steam is a platform that holds the games you play rather than being a game itsself
+        <a href="https://store.steampowered.com/">Steam.com</a>
+    </p>
+</section>
+<section class="xbox">
     <h2>Xbox</h2>
-    <p></p>
-    
+    <p>I played on the xbox one as my first console ever, it shaped how i play games now</p>
+</section>    
 
 
 </body>
