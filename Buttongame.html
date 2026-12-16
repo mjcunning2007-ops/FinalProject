@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Click Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #1d2b3a; color: white; }
+        #area { position: relative; height: 300px; max-width: 500px; margin: 10px auto; border: 3px solid #e0a82e; border-radius: 10px; }
+        #click { position: absolute; left: 0; top: 0; margin: 0; background: #e0a82e; border: 0; border-radius: 30px; cursor: pointer; }
+        #click:disabled { opacity: 0.4; }
+        button { font-size: 1.5rem; padding: 15px 30px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="links">
+        <a href="cssCheat.html">CSS Cheatsheet</a>
+        <a href="hobby.html">Hobby</a>
+        <a href="htmlCheat.html">Html Cheatsheet</a>
+        <a href="index.html">Main</a>
+        <a href="Buttongame.html">Button Game</a>
+    </div>
+
+
+    <h1>Click Game</h1>
+    <p>Click as many times as you can in 10 seconds!</p>
+    <p>Time: <span id="time">10</span> | Score: <span id="score">0</span> | Best: <span id="best">0</span></p>
+    <div id="area"><button id="click">Click me!</button></div>
+    <button id="restart">Restart</button>
+
+<script>
+    const clickButton = document.getElementById('click');
+    let score = 0;
+    let time = 10;
+    let timer = null;
+    let best = 0;
+
+    // Jump to a random spot inside the box
+    function move() {
+      const area = document.getElementById('area');
+      clickButton.style.left = Math.random() * (area.clientWidth - clickButton.offsetWidth) + 'px';
+      clickButton.style.top = Math.random() * (area.clientHeight - clickButton.offsetHeight) + 'px';
+    }
+
+    function show() {
+      document.getElementById('score').textContent = score;
+      document.getElementById('time').textContent = time;
+      document.getElementById('best').textContent = best;
+    }
+
+    clickButton.onclick = () => {
+      // The timer starts on the first click
+      if (!timer) {
+        timer = setInterval(() => {
+          time--;
+          show();
+          if (time === 0) {
+            clearInterval(timer);
+            clickButton.disabled = true;
+            best = Math.max(best, score);
+            show();
+          }
+        }, 1000);
+      }
+      score++;
+      show();
+      move();
+    };
+
+    document.getElementById('restart').onclick = () => {
+      clearInterval(timer);
+      timer = null;
+      score = 0;
+      time = 10;
+      clickButton.disabled = false;
+      show();
+    };
+</script>
+</body>
+</html>
