@@ -5,13 +5,174 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS Cheatsheet</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles used only by the examples on this page */
+        .demo { border: 1px dashed #999; padding: 10px; margin-bottom: 8px; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+
+        .ex-color { color: tomato; }
+        .ex-bg { background-color: lightskyblue; }
+        .ex-size-small { font-size: 12px; }
+        .ex-size-big { font-size: 28px; }
+        .ex-serif { font-family: Georgia, serif; }
+        .ex-mono { font-family: "Courier New", monospace; }
+        .ex-left { text-align: left; }
+        .ex-center { text-align: center; }
+        .ex-right { text-align: right; }
+
+        .box { background-color: lightgreen; border: 1px solid green; }
+        .ex-margin { margin: 20px; }
+        .ex-padding { padding: 30px; }
+        .ex-border { border: 4px solid purple; }
+        .ex-size { width: 200px; height: 80px; background-color: khaki; }
+
+        .ex-block { display: block; background: lightpink; }
+        .ex-inline { display: inline; background: lightyellow; }
+        .ex-hidden { display: none; }
+
+        .ex-parent { position: relative; height: 100px; background: #eee; }
+        .ex-child { position: absolute; top: 10px; right: 10px; background: orange; padding: 5px; }
+
+        .ex-round { background-color: lightcoral; padding: 15px; width: 200px; border-radius: 15px; }
+        .ex-circle { background-color: lightsteelblue; width: 80px; height: 80px; border-radius: 50%; }
+
+        .ex-hover { background-color: lightgray; padding: 10px; width: 200px; transition: background-color 0.3s; }
+        .ex-hover:hover { background-color: orchid; color: white; }
+
+        .ex-flex { display: flex; justify-content: space-between; align-items: center; gap: 10px; 
+            background: #eee; height: 100px; padding: 10px; }
+        .ex-flex div { background-color: lightsalmon; padding: 10px; }
+
+        #unique-box { background-color: gold; padding: 8px; }
+        .shared-box { border: 2px solid teal; padding: 8px; margin: 4px 0; }
+    </style>
 </head>
 <body>
+    
     <div id="links">
         <a href="cssCheat.html">CSS Cheatsheet</a>
         <a href="hobby.html">Hobby</a>
         <a href="htmlCheat.html">Html Cheatsheet</a>
         <a href="index.html">Main</a>
+    </div>
+
+    <h1>CSS Cheatsheet</h1>
+
+    <h2>Color</h2>
+    <p>Sets the color of the text.</p>
+    <div class="demo"><p class="ex-color">This text is tomato red.</p></div>
+    
+
+    <h2>Background Color</h2>
+    <p>Sets the color behind an element.</p>
+    <div class="demo"><p class="ex-bg">This paragraph has a light blue background.</p></div>
+    
+
+    <h2>Font Size</h2>
+    <p>Changes how big the text is.</p>
+    <div class="demo">
+        <p class="ex-size-small">This is 12px text.</p>
+        <p class="ex-size-big">This is 28px text.</p>
+    </div>
+    
+
+    <h2>Font Family</h2>
+    <p>Chooses the typeface. List fallbacks in case the first font isn't available.</p>
+    <div class="demo">
+        <p class="ex-serif">This is a serif font (Georgia).</p>
+        <p class="ex-mono">This is a monospace font (Courier New).</p>
+    </div>
+    
+
+    <h2>Text Align</h2>
+    <p>Aligns text to the left, center, or right.</p>
+    <div class="demo">
+        <p class="ex-left">Left aligned</p>
+        <p class="ex-center">Center aligned</p>
+        <p class="ex-right">Right aligned</p>
+    </div>
+    
+
+    <h2>Margin</h2>
+    <p>Space outside an element, pushing other things away.</p>
+    <div class="demo">
+        <div class="box">No margin</div>
+        <div class="box ex-margin">20px margin on all sides</div>
+        <div class="box">No margin</div>
+    </div>
+    
+
+    <h2>Padding</h2>
+    <p>Space <strong>inside</strong> an element, between its content and its border.</p>
+    <div class="demo">
+        <div class="box">No padding</div>
+        <br>
+        <div class="box ex-padding">30px padding on all sides</div>
+    </div>
+    
+
+    <h2>Border</h2>
+    <p>Draws a line around an element: width, style, then color.</p>
+    <div class="demo"><div class="ex-border">This box has a 4px solid purple border.</div></div>
+    
+    <h2>Width / Height</h2>
+    <p>Sets the size of an element.</p>
+    <div class="demo"><div class="ex-size">200px wide, 80px tall</div></div>
+    
+
+    <h2>Display</h2>
+    <p>Controls how an element is laid out. block takes the full row, inline sits within a line, 
+        and none hides the element completely.</p>
+    <div class="demo">
+        <span class="ex-block">Span set to block</span>
+        <span class="ex-block">Span set to block</span>
+        <br>
+        <div class="ex-inline">Div set to inline</div>
+        <div class="ex-inline">Div set to inline</div>
+        <div class="ex-hidden">You can't see this (display: none)</div>
+    </div>
+    
+
+    <h2>Position</h2>
+    <p>With position: absolute, a child is placed relative to its nearest parent that has position: relative.</p>
+    <div class="demo">
+        <div class="ex-parent">
+            Parent (relative)
+            <div class="ex-child">Child (absolute, top-right)</div>
+        </div>
+    </div>
+
+    <h2>Flexbox (flex / justify-content / align-items)</h2>
+    <p>Lines up children in a row. justify-content spaces them along the row, and align-items positions them up and down.</p>
+    <div class="demo">
+        <div class="ex-flex">
+            <div>One</div>
+            <div>Two</div>
+            <div>Three</div>
+        </div>
+    </div>
+
+    <h2>Border Radius</h2>
+    <p>Rounds the corners of an element. A value of <code>50%</code> on a square makes a circle.</p>
+    <div class="demo">
+        <div class="ex-round">15px rounded corners</div>
+        <br>
+        <div class="ex-circle"></div>
+    </div>
+    
+    <h2>:hover</h2>
+    <p>A pseudo-class that applies styles while the mouse is over an element. 
+        Move your mouse over the box below.</p>
+    <div class="demo">
+        <div class="ex-hover">Hover over me!</div>
+    </div>
+
+    <h2>.class / #id</h2>
+    <p>A .class can be used on many elements. An #id should be used on only one element per page.</p>
+    <div class="demo">
+        <div class="shared-box">Uses class "shared-box"</div>
+        <div class="shared-box">Also uses class "shared-box"</div>
+        <div id="unique-box">Uses id "unique-box"</div>
     </div>
 </body>
 </html>
